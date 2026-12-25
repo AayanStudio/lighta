@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#071226">
+  <title>GLOW WARS AR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <video id="camera" autoplay playsinline muted></video>
+  <div id="cameraFallback"><div class="grid"></div><div class="fallbackText"><span>CAMERA AR MULTIPLAYER</span><h1>GLOW WARS</h1><p>Live-camera color-tag arena</p></div></div>
+  <div class="shade"></div>
+
+  <header class="hudTop">
+    <button class="roundBtn" id="pauseBtn" aria-label="Pause">Ⅱ</button>
+    <div class="wave"><i></i><span id="phase">LOBBY</span></div>
+    <div class="stats"><span>YOU <b id="myScore">0</b></span><span>TIME <b id="clock">--</b></span></div>
+  </header>
+
+  <div id="arena">
+    <div class="crosshair"><i></i><b></b></div>
+    <div id="players"></div>
+    <div id="beam"></div>
+    <div id="hitFlash"></div>
+  </div>
+
+  <aside class="leftHud">
+    <div class="meter"><span id="healthBar"></span></div><small>HEALTH <b id="healthText">3</b></small>
+    <div class="teamChip" id="teamChip">SPECTATOR</div>
+  </aside>
+  <aside class="rightHud">
+    <div class="meter energy"><span id="energyBar"></span></div><small>ENERGY</small>
+    <button class="utility" id="reloadBtn">↻</button>
+  </aside>
+
+  <div id="blaster" aria-hidden="true">
+    <div class="blasterGlow"></div><div class="blasterBody"><i class="blasterTop"></i><i class="blasterBarrel"></i><i class="blasterSide"></i><i class="blasterGrip"></i><i class="blasterCore"></i></div>
+  </div>
+  <footer class="bottomHud">
+    <div class="statusCard"><b id="statusTitle">WAITING FOR MATCH</b><small id="statusSub">Create or join a room to invite friends</small></div>
+    <button id="fireBtn" class="fireBtn"><span class="ring"></span><b>HOLD<br>TO TAG</b></button>
+  </footer>
+  <div id="toast" class="toast">Create a room or join with a code</div>
+
+  <section id="setup" class="overlay">
+    <div class="panel">
+      <div class="logo">✦</div><small class="eyebrow">LIVE CAMERA · REAL-TIME MULTIPLAYER</small>
+      <h1 id="setupTitle">GLOW WARS AR</h1>
+      <p class="intro">Play a friendly color-tag match with friends. Use your phone camera as the background and tag glowing player markers with harmless virtual color pulses.</p>
+
+      <div id="connectionNotice" class="notice">Multiplayer setup needed: add your Supabase project URL and anon key in <code>config.js</code>.</div>
+      <label>Your player name<input id="playerName" maxlength="16" placeholder="Player 1" autocomplete="nickname"></label>
+      <div class="buttonGrid">
+        <button class="primary" id="createBtn">CREATE ROOM</button>
+        <button class="ghost" id="joinToggle">JOIN ROOM</button>
+      </div>
+      <div id="joinBox" class="joinBox hidden">
+        <label>Room code<input id="roomCode" maxlength="6" placeholder="ABC123" autocapitalize="characters"></label>
+        <button class="primary" id="joinBtn">JOIN THIS ROOM</button>
+      </div>
+      <div class="fine">Camera requires HTTPS or localhost. Allow camera access when prompted. No real-world weapons or physical projectiles are used.</div>
+    </div>
+  </section>
+
+  <section id="lobby" class="overlay hidden">
+    <div class="panel">
+      <small class="eyebrow">FRIEND LOBBY</small><h2>ROOM <strong id="roomCodeLabel">------</strong></h2>
+      <p class="intro">Share this code with friends. Everyone needs to open the same deployed website.</p>
+      <div class="lobbyControls">
+        <button class="ghost" id="copyCode">COPY CODE</button>
+        <select id="modeSelect" aria-label="Game mode"><option value="teams">TEAM VS TEAM</option><option value="ffa">FREE FOR ALL</option></select>
+      </div>
+      <div id="roster" class="roster"></div>
+      <div class="teamButtons">
+        <button id="blueTeam" class="team blue">JOIN BLUE</button>
+        <button id="redTeam" class="team red">JOIN RED</button>
+      </div>
+      <button id="startMatch" class="primary wide">START MATCH</button>
+      <button id="leaveRoom" class="textBtn">Leave room</button>
+      <p class="fine">For team mode, choose a side. In free-for-all, team choice is ignored.</p>
+    </div>
+  </section>
+
+  <section id="pausePanel" class="overlay hidden">
+    <div class="panel compact"><small class="eyebrow">MATCH PAUSED</small><h2>Take a breather</h2><button class="primary wide" id="resumeBtn">RESUME</button><button class="ghost wide" id="backLobby">BACK TO LOBBY</button></div>
+  </section>
+
+  <section id="resultPanel" class="overlay hidden">
+    <div class="panel compact"><small class="eyebrow">MATCH COMPLETE</small><h2 id="resultTitle">BLUE TEAM WINS</h2><p id="resultText" class="intro"></p><button class="primary wide" id="againBtn">PLAY AGAIN</button><button class="ghost wide" id="resultLobby">LOBBY</button></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
