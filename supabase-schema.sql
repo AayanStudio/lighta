@@ -1,0 +1,9 @@
+-- GLOW WARS AR
+-- This project uses Supabase Realtime Presence + Broadcast channels.
+-- No database tables are required for the room prototype.
+-- In Supabase Dashboard -> Realtime, make sure Realtime is enabled.
+-- Use your Project URL and publishable/anon key in config.js.
+--
+-- Important: This starter uses public room channels for quick friend play.
+-- Anyone who knows a room code can observe/broadcast in that room.
+-- Do not use it for private data or production-ranked competition.
